@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cierre y reportes | Gesti�n Inmobiliaria</title>
+
+    <script>window.APP_BASE_URL = '..';</script>
+
+    <link rel="stylesheet" href="../estilos/global.css">
+    <link rel="stylesheet" href="../estilos/componentes.css">
+    <link rel="stylesheet" href="../estilos/modulos.css">
+    <link rel="stylesheet" href="../estilos/darkmode.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__marca">
+                <div class="sidebar__logo">GI</div>
+                <div><strong>Gesti�n</strong><span>Inmobiliaria</span></div>
+            </div>
+
+            <nav class="sidebar__nav" aria-label="Navegaci�n principal">
+                <a href="../index.html" class="nav-enlace"> Dashboard</a>
+                <a href="PANT-01_Propiedades.html" class="nav-enlace">? Propiedades</a>
+                <a href="PANT-03_Contrato.html" class="nav-enlace">? Contratos</a>
+                <a href="PANT-04_Inventario.html" class="nav-enlace">? Inventario</a>
+                <a href="PANT-05_Ingresos_Egresos.html" class="nav-enlace">$ Ingresos y egresos</a>
+                <a href="PANT-06_Cierre_Reportes.html" class="nav-enlace activo">
+                    ? Cierre y reportes
+                </a>
+                <a href="../documentacion/" class="nav-enlace">Documentaci�n</a>
+            </nav>
+        </aside>
+
+        <main class="contenido-principal">
+            <header class="barra-superior">
+                <div>
+                    <button type="button" class="boton-icono" id="botonMenu" aria-label="Abrir men�">?</button>
+                    <span class="barra-superior__seccion">Cierre y reportes</span>
+                </div>
+                <div class="usuario-menu">
+                    <strong id="nombreUsuario">Usuario</strong>
+                    <button type="button" class="boton boton--secundario" id="botonCerrarSesion">
+                        Cerrar sesi�n
+                    </button>
+                </div>
+            </header>
+
+            <section class="contenido-pagina">
+                <div class="encabezado-pagina">
+                    <div>
+                        <p class="texto-superior">PANT-06</p>
+                        <h1>Cierre y reportes</h1>
+                        <p class="texto-secundario">
+                            Reportes financieros, informes y cierre mensual.
+                        </p>
+                    </div>
+                </div>
+
+                <section class="panel">
+                    <form id="formularioFinanzas" class="formulario-grid">
+                        <label>Propiedad<select id="propiedadFinanzas" required><option value="">Seleccione una propiedad</option></select></label>
+                        <label>Per�odo<input id="periodoFinanzas" type="month" min="1900-01" required></label>
+                        <button class="boton" type="submit">Consultar reporte</button>
+                    </form>
+                    <p id="mensajeFinanzas" role="status" aria-live="polite"></p>
+                    <div id="reporteFinanzas" hidden>
+                        <h2 id="estadoFinanzas"></h2>
+                        <table><thead><tr><th>Concepto</th><th>Valor</th></tr></thead><tbody id="totalesFinanzas"></tbody></table>
+                        <label>Informe mensual<textarea id="contenidoInforme" maxlength="10000" rows="5"></textarea></label>
+                        <div class="acciones-finanzas">
+                            <button class="boton" id="guardarInforme" type="button">Guardar informe</button>
+                            <button class="boton" id="cerrarPeriodo" type="button">Cerrar mes</button>
+                            <a class="boton boton--secundario" id="exportarPdf">PDF</a>
+                            <a class="boton boton--secundario" id="exportarXlsx">Excel</a>
+                            <a class="boton boton--secundario" id="exportarCsv">CSV</a>
+                        </div>
+                        <p>La comisi�n se calcula sobre ingresos de canon y reconoce lo ya registrado como administraci�n. Solo se cierran meses finalizados. El cierre es irreversible.</p>
+                    </div>
+                    <dialog id="confirmarCierre"><form method="dialog"><h2>Confirmar cierre mensual</h2><p>El resumen quedar� congelado y no se admitir�n m�s movimientos ni cambios del informe en este mes.</p><button class="boton" value="confirmar">Confirmar cierre</button><button class="boton boton--secundario" value="cancelar">Volver</button></form></dialog>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="../script/sesion.js"></script>
+    <script src="../script/autenticacion.js"></script>
+    <script src="../script/servicios/api.js"></script>
+    <script src="../script/modulos/finanzas.js"></script>
+</body>
+</html>

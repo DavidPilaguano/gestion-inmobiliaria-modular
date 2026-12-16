@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Acceso al sistema de gesti�n inmobiliaria">
+    <title>Iniciar sesi�n | Gesti�n Inmobiliaria</title>
+
+    <script>window.APP_BASE_URL = '..';</script>
+
+    <link rel="stylesheet" href="../estilos/global.css">
+    <link rel="stylesheet" href="../estilos/componentes.css">
+    <link rel="stylesheet" href="../estilos/modulos.css">
+    <link rel="stylesheet" href="../estilos/darkmode.css">
+</head>
+<body class="pagina-login">
+    <main class="login-contenedor">
+        <section class="login-panel">
+            <div class="login-marca">
+                <div class="login-marca__logo">GI</div>
+                <div>
+                    <strong>Gesti�n Inmobiliaria</strong>
+                    <span>Administraci�n de propiedades</span>
+                </div>
+            </div>
+
+            <div class="login-contenido">
+                <p class="texto-superior">ACCESO AL SISTEMA</p>
+                <h1>Bienvenido</h1>
+                <p class="texto-secundario">
+                    Ingresa tus credenciales para continuar.
+                </p>
+
+                <div id="mensajeLogin" class="mensaje" role="alert" hidden></div>
+
+                <form id="formularioLogin" novalidate>
+                    <label class="campo">
+                        <span>Correo electr�nico</span>
+                        <input
+                            type="email"
+                            name="correo"
+                            id="correo"
+                            placeholder="usuario@correo.com"
+                            autocomplete="username"
+                            maxlength="150"
+                            required
+                        >
+                    </label>
+
+                    <label class="campo">
+                        <span>Contrase�a</span>
+                        <div class="campo-password">
+                            <input
+                                type="password"
+                                name="contrasena"
+                                id="contrasena"
+                                placeholder="Ingresa tu contrase�a"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                id="mostrarContrasena"
+                                class="boton-password"
+                                aria-label="Mostrar contrase�a"
+                            >Mostrar</button>
+                        </div>
+                    </label>
+
+                    <button
+                        type="submit"
+                        id="botonIngresar"
+                        class="boton boton--primario boton--bloque"
+                    >
+                        Iniciar sesi�n
+                    </button>
+                </form>
+            </div>
+
+            <footer class="login-pie">
+                <span>Gesti�n Inmobiliaria</span>
+                <span>Versi�n 0.2.0</span>
+            </footer>
+        </section>
+    </main>
+
+    <script src="../script/sesion.js"></script>
+    <script src="../script/autenticacion.js"></script>
+    <script>
+        (() => {
+            'use strict';
+
+            const formulario = document.getElementById('formularioLogin');
+            const mensaje = document.getElementById('mensajeLogin');
+            const boton = document.getElementById('botonIngresar');
+            const contrasena = document.getElementById('contrasena');
+
+            function mostrarMensaje(texto, tipo = 'error') {
+                mensaje.textContent = texto;
+                mensaje.className = `mensaje mensaje--${tipo}`;
+                mensaje.hidden = false;
+            }
+
+            document.getElementById('mostrarContrasena')
+                .addEventListener('click', (evento) => {
+                    const visible = contrasena.type === 'text';
+                    contrasena.type = visible ? 'password' : 'text';
+                    evento.currentTarget.textContent = visible ? 'Mostrar' : 'Ocultar';
+                    evento.currentTarget.setAttribute(
+                        'aria-label',
+                        visible ? 'Mostrar contrase�a' : 'Ocultar contrase�a'
+                    );
+                });
+
+            formulario.addEventListener('submit', async (evento) => {
+                evento.preventDefault();
+                mensaje.hidden = true;
+
+                if (!formulario.reportValidity()) {
+                    return;
+                }
+
+                const correo = document.getElementById('correo').value.trim();
+                const clave = contrasena.value;
+
+                if (!correo || !clave) {
+                    mostrarMensaje('Completa el correo electr�nico y la contrase�a.');
+                    return;
+                }
+
+                boton.disabled = true;
+                boton.textContent = 'Verificando...';
+
+                try {
+                    await window.Autenticacion.iniciarSesion(correo, clave);
+                } catch (error) {
+                    mostrarMensaje(error.message || 'No fue posible iniciar sesi�n.');
+                    boton.disabled = false;
+                    boton.textContent = 'Iniciar sesi�n';
+                }
+            });
+
+            document.addEventListener('DOMContentLoaded', async () => {
+                try {
+                    const estado = await window.Sesion.consultar();
+
+                    if (estado.autenticado) {
+                        window.location.replace('../index.html');
+                    }
+                } catch {
+                    // El formulario permanece disponible si no hay sesi�n.
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

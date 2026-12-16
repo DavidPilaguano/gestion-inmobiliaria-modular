@@ -1,3 +1,22 @@
 .env
+server/storage/data/*.json
+server/storage/documentos/contratos/*
+server/storage/documentos/comprobantes/*
+server/storage/documentos/actas/*
+!server/storage/documentos/**/.gitkeep
+
 .secrets/
 tmp/
+__pycache__/
+
+# Local configuration, credentials and runtime artifacts
+.env.*
+!.env.example
+*.dump
+*.sql.gz
+*.log
+*.pem
+*.key
+/DEMO-*.pdf
+.venv/
+node_modules/

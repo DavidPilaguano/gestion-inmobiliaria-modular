@@ -1,0 +1,24 @@
+@startuml DS-03_Permisos
+skinparam backgroundColor #F4F7FC
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #52677B
+skinparam defaultFontColor #17324D
+title SOFI - DS-03 Permisos
+participant "Navegador" as C
+participant "Servicio" as S
+participant "Auth" as A
+participant "PostgreSQL" as D
+C->S: Solicitud con cookie
+S->A: Introspecci�n con secreto interno
+A->D: Usuario, activo, rol y asignaciones
+D-->A: Estado actual
+alt Usuario desactivado o sesi�n vencida
+A-->S: HTTP 401
+S-->C: HTTP 401
+else Identidad v�lida
+A-->S: Identidad y token CSRF
+S->S: Autorizar propiedad del recurso
+S-->C: Resultado o HTTP 403
+end
+@enduml

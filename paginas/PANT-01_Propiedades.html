@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propiedades | Gesti�n Inmobiliaria</title>
+
+    <script>
+        window.APP_BASE_URL = '..';
+    </script>
+
+    <link rel="stylesheet" href="../estilos/global.css">
+    <link rel="stylesheet" href="../estilos/componentes.css">
+    <link rel="stylesheet" href="../estilos/modulos.css">
+    <link rel="stylesheet" href="../estilos/darkmode.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__marca">
+                <div class="sidebar__logo">GI</div>
+                <div><strong>Gesti�n</strong><span>Inmobiliaria</span></div>
+            </div>
+
+            <nav class="sidebar__nav" aria-label="Navegaci�n principal">
+                <a href="../index.html" class="nav-enlace"> Dashboard</a>
+                <a href="PANT-01_Propiedades.html" class="nav-enlace activo">? Propiedades</a>
+                <a href="PANT-03_Contrato.html" class="nav-enlace">? Contratos</a>
+                <a href="PANT-04_Inventario.html" class="nav-enlace">? Inventario</a>
+                <a href="PANT-05_Ingresos_Egresos.html" class="nav-enlace">$ Ingresos y egresos</a>
+                <a href="PANT-06_Cierre_Reportes.html" class="nav-enlace">
+                    ? Cierre y reportes
+                </a>
+                <a href="../documentacion/" class="nav-enlace">Documentaci�n</a>
+            </nav>
+        </aside>
+
+        <main class="contenido-principal">
+            <header class="barra-superior">
+                <div>
+                    <button type="button" class="boton-icono" id="botonMenu" aria-label="Abrir men�">?</button>
+                    <span class="barra-superior__seccion">Propiedades</span>
+                </div>
+                <div class="usuario-menu">
+                    <strong id="nombreUsuario">Usuario</strong>
+                    <button type="button" class="boton boton--secundario" id="botonCerrarSesion">
+                        Cerrar sesi�n
+                    </button>
+                </div>
+            </header>
+
+            <section class="contenido-pagina">
+                <div class="encabezado-pagina">
+                    <div>
+                        <p class="texto-superior">PANT-01</p>
+                        <h1>Portafolio de propiedades</h1>
+                        <p class="texto-secundario">
+                            Consulta, registra y administra las propiedades inmobiliarias.
+                        </p>
+                    </div>
+                    <button type="button" class="boton boton--primario" id="abrirFormulario">
+                        + Registrar propiedad
+                    </button>
+                </div>
+
+                <div id="mensaje" class="mensaje" hidden></div>
+
+                <section class="indicadores-grid indicadores-grid--compactos">
+                    <article class="tarjeta-indicador">
+                        <div><span>Propiedades en esta p�gina</span><strong id="cantidadPropiedades">0</strong></div>
+                    </article>
+                    <article class="tarjeta-indicador">
+                        <div><span>Renta tradicional en p�gina</span><strong id="cantidadAlquiler">0</strong></div>
+                    </article>
+                    <article class="tarjeta-indicador">
+                        <div><span>Renta temporal en p�gina</span><strong id="cantidadVenta">0</strong></div>
+                    </article>
+                    <article class="tarjeta-indicador">
+                        <div><span>Anticresis en p�gina</span><strong id="cantidadDisponibles">0</strong></div>
+                    </article>
+                </section>
+
+                <section class="panel">
+                    <div class="panel__encabezado">
+                        <div>
+                            <h2>Listado de propiedades</h2>
+                            <p>Utiliza los filtros para localizar una propiedad.</p>
+                        </div>
+                    </div>
+
+                    <div class="filtros-grid">
+                        <label class="campo">
+                            <span>Buscar</span>
+                            <input type="search" id="buscarPropiedad" placeholder="C�digo, direcci�n o nombre">
+                        </label>
+
+                        <label class="campo">
+                            <span>Modalidad</span>
+                            <select id="filtroModalidad">
+                                <option value="">Todas</option>
+                                <option value="RENTA_TRADICIONAL">Renta tradicional</option>
+                                <option value="RENTA_TEMPORAL">Renta temporal</option>
+                                <option value="ANTICRESIS">Anticresis</option>
+                            </select>
+                        </label>
+
+                        <label class="campo">
+                            <span>Estado</span>
+                            <select id="filtroEstado">
+                                <option value="">Todos</option>
+                                <option value="ACTIVA">Activa</option>
+                                <option value="INACTIVA">Inactiva</option>
+                                <option value="DADO_DE_BAJA">Dado de baja</option>
+                            </select>
+                        </label>
+
+                        <button type="button" class="boton boton--secundario" id="limpiarFiltros">
+                            Limpiar filtros
+                        </button>
+                    </div>
+
+                    <div class="tabla-contenedor">
+                        <table class="tabla">
+                            <thead>
+                                <tr>
+                                    <th>C�digo</th>
+                                    <th>Propiedad</th>
+                                    <th>Tipo</th>
+                                    <th>Modalidad</th>
+                                    <th>Estado</th>
+                                    <th>Ubicaci�n</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaPropiedades">
+                                <tr><td colspan="7" class="tabla-vacia">Cargando propiedades...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <dialog id="dialogoPropiedad" class="dialogo">
+        <form id="formularioPropiedad" method="dialog">
+            <div class="dialogo__encabezado">
+                <div>
+                    <p class="texto-superior">NUEVO REGISTRO</p>
+                    <h2>Registrar propiedad</h2>
+                </div>
+                <button type="button" class="boton-icono" id="cerrarFormulario" aria-label="Cerrar">x</button>
+            </div>
+
+            <div class="formulario-grid">
+                <label class="campo">
+                    <span>C�digo de propiedad *</span>
+                    <input type="text" name="codigo" maxlength="30" required>
+                </label>
+
+                <label class="campo">
+                    <span>Nombre o referencia *</span>
+                    <input type="text" name="nombre" maxlength="120" required>
+                </label>
+
+                <label class="campo">
+                    <span>Tipo de propiedad *</span>
+                    <select name="tipo" required>
+                        <option value="">Seleccione</option>
+                        <option value="CASA">Casa</option>
+                        <option value="DEPARTAMENTO">Departamento</option>
+                        <option value="LOCAL_COMERCIAL">Local comercial</option>
+                        <option value="TERRENO">Terreno</option>
+                        <option value="OFICINA">Oficina</option>
+                        <option value="OTRO">Otro</option>
+                    </select>
+                </label>
+
+                <label class="campo">
+                    <span>Modalidad *</span>
+                    <select name="modalidad" required>
+                        <option value="">Seleccione</option>
+                        <option value="RENTA_TRADICIONAL">Renta tradicional</option>
+                        <option value="RENTA_TEMPORAL">Renta temporal</option>
+                        <option value="ANTICRESIS">Anticresis</option>
+                    </select>
+                </label>
+
+                <label class="campo campo--completo">
+                    <span>Direcci�n *</span>
+                    <input type="text" name="direccion" maxlength="255" required>
+                </label>
+
+                <label class="campo">
+                    <span>Ciudad *</span>
+                    <input type="text" name="ciudad" maxlength="100" required>
+                </label>
+
+                <label class="campo">
+                    <span>Provincia</span>
+                    <input type="text" name="provincia" maxlength="100">
+                </label>
+
+                <label class="campo">
+                    <span>Estado *</span>
+                    <select name="estado" required>
+                        <option value="ACTIVA">Activa</option>
+                        <option value="INACTIVA">Inactiva</option>
+                        <option value="DADO_DE_BAJA">Dado de baja</option>
+                    </select>
+                </label>
+
+            </div>
+
+            <div class="dialogo__acciones">
+                <button type="button" class="boton boton--secundario" id="cancelarFormulario">
+                    Cancelar
+                </button>
+                <button type="submit" class="boton boton--primario" id="guardarPropiedad">
+                    Guardar propiedad
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="../script/sesion.js"></script>
+    <script src="../script/autenticacion.js"></script>
+    <script src="../script/servicios/api.js"></script>
+    <script src="../script/modulos/propiedades.js"></script>
+</body>
+</html>

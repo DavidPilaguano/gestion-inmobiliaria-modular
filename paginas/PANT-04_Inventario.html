@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario | Gesti�n Inmobiliaria</title>
+
+    <script>window.APP_BASE_URL = '..';</script>
+
+    <link rel="stylesheet" href="../estilos/global.css">
+    <link rel="stylesheet" href="../estilos/componentes.css">
+    <link rel="stylesheet" href="../estilos/modulos.css">
+    <link rel="stylesheet" href="../estilos/darkmode.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__marca">
+                <div class="sidebar__logo">GI</div>
+                <div><strong>Gesti�n</strong><span>Inmobiliaria</span></div>
+            </div>
+
+            <nav class="sidebar__nav" aria-label="Navegaci�n principal">
+                <a href="../index.html" class="nav-enlace"> Dashboard</a>
+                <a href="PANT-01_Propiedades.html" class="nav-enlace">? Propiedades</a>
+                <a href="PANT-03_Contrato.html" class="nav-enlace">? Contratos</a>
+                <a href="PANT-04_Inventario.html" class="nav-enlace activo">? Inventario</a>
+                <a href="PANT-05_Ingresos_Egresos.html" class="nav-enlace">$ Ingresos y egresos</a>
+                <a href="PANT-06_Cierre_Reportes.html" class="nav-enlace">
+                    ? Cierre y reportes
+                </a>
+                <a href="../documentacion/" class="nav-enlace">Documentaci�n</a>
+            </nav>
+        </aside>
+
+        <main class="contenido-principal">
+            <header class="barra-superior">
+                <div>
+                    <button type="button" class="boton-icono" id="botonMenu" aria-label="Abrir men�">?</button>
+                    <span class="barra-superior__seccion">Inventario</span>
+                </div>
+                <div class="usuario-menu">
+                    <strong id="nombreUsuario">Usuario</strong>
+                    <button type="button" class="boton boton--secundario" id="botonCerrarSesion">
+                        Cerrar sesi�n
+                    </button>
+                </div>
+            </header>
+
+            <section class="contenido-pagina">
+                <div class="encabezado-pagina">
+                    <div>
+                        <p class="texto-superior">PANT-04</p>
+                        <h1>Inventario de propiedad</h1>
+                        <p class="texto-secundario">
+                            Registra y consulta los elementos que forman parte de cada propiedad.
+                        </p>
+                    </div>
+                    <button type="button" class="boton boton--primario" id="abrirFormularioInventario">
+                        + Agregar elementos
+                    </button>
+                </div>
+
+                <div id="mensajeInventario" class="mensaje" hidden></div>
+
+                <section class="panel">
+                    <div class="filtros-grid">
+                        <label class="campo campo--completo">
+                            <span>Seleccionar propiedad *</span>
+                            <select id="seleccionarPropiedad" required>
+                                <option value="">Seleccione una propiedad</option>
+                            </select>
+                        </label>
+                    </div>
+                </section>
+
+                <section class="indicadores-grid indicadores-grid--compactos">
+                    <article class="tarjeta-indicador">
+                        <div>
+                            <span>Elementos registrados</span>
+                            <strong id="totalElementos">0</strong>
+                        </div>
+                    </article>
+                    <article class="tarjeta-indicador">
+                        <div>
+                            <span>Valor total inventariado</span>
+                            <strong id="valorInventario">$0.00</strong>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="panel">
+                    <div class="panel__encabezado">
+                        <div>
+                            <h2>Detalle del inventario</h2>
+                            <p>Elementos registrados para la propiedad seleccionada.</p>
+                        </div>
+                    </div>
+
+                    <div class="tabla-contenedor">
+                        <table class="tabla">
+                            <thead>
+                                <tr>
+                                    <th>Elemento</th>
+                                    <th>Descripci�n</th>
+                                    <th>Cantidad</th>
+                                    <th>Estado</th>
+                                    <th>Valor unitario</th>
+                                    <th>Valor total</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaInventario">
+                                <tr><td colspan="7" class="tabla-vacia">Seleccione una propiedad.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <dialog id="dialogoInventario" class="dialogo dialogo--ancho">
+        <form id="formularioInventario">
+            <div class="dialogo__encabezado">
+                <div>
+                    <p class="texto-superior">NUEVO REGISTRO</p>
+                    <h2>Agregar elementos al inventario</h2>
+                </div>
+                <button type="button" class="boton-icono" id="cerrarDialogoInventario" aria-label="Cerrar">x</button>
+            </div>
+
+            <div id="elementosInventario">
+                <div class="elemento-inventario formulario-grid">
+                    <label class="campo">
+                        <span>Elemento *</span>
+                        <input type="text" name="nombre" maxlength="120" required>
+                    </label>
+
+                    <label class="campo">
+                        <span>Descripci�n</span>
+                        <input type="text" name="descripcion" maxlength="255">
+                    </label>
+
+                    <label class="campo">
+                        <span>Cantidad *</span>
+                        <input type="number" name="cantidad" min="1" step="1" value="1" required>
+                    </label>
+
+                    <label class="campo">
+                        <span>Estado *</span>
+                        <select name="estado" required>
+                            <option value="BUENO">Bueno</option>
+                            <option value="REGULAR">Regular</option>
+                            <option value="MALO">Malo</option>
+                        </select>
+                    </label>
+
+                    <label class="campo">
+                        <span>Valor unitario *</span>
+                        <input type="number" name="precio_unitario" min="0" step="0.01" required>
+                    </label>
+                </div>
+            </div>
+
+            <button type="button" class="boton boton--secundario" id="agregarFilaInventario">
+                + Agregar otro elemento
+            </button>
+
+            <div class="dialogo__acciones">
+                <button type="button" class="boton boton--secundario" id="cancelarInventario">
+                    Cancelar
+                </button>
+                <button type="submit" class="boton boton--primario" id="guardarInventario">
+                    Guardar inventario
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="../script/sesion.js"></script>
+    <script src="../script/autenticacion.js"></script>
+    <script src="../script/servicios/api.js"></script>
+    <script src="../script/modulos/inventario.js"></script>
+</body>
+</html>

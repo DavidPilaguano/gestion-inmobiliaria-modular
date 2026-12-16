@@ -1,0 +1,26 @@
+@startuml DA-01_Documentos
+skinparam backgroundColor #F4F7FC
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #52677B
+skinparam defaultFontColor #17324D
+title SOFI - Carga de documentos y compensaci�n
+start
+:Validar sesi�n, propiedad y CSRF;
+:BEGIN y bloqueo por propiedad;
+:Validar tipo, tama�o y carga del archivo;
+:Guardar archivo privado;
+:Insertar registro y metadatos;
+if (�Transacci�n confirmada?) then (S�)
+  :Conservar archivo;
+  :Responder con el resultado;
+else (No)
+  :ROLLBACK;
+  :Eliminar archivo guardado;
+  if (�Fall� la eliminaci�n?) then (S�)
+    :Registrar fallo de limpieza;
+  endif
+  :Responder error;
+endif
+stop
+@enduml

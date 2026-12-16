@@ -1,0 +1,286 @@
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: Dockerfile
+  restart: unless-stopped
+  networks: [app_net]
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+    auth:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1/health.php') === 'ok' ? 0 : 1);"]
+    interval: 15s
+    timeout: 5s
+    retries: 5
+    start_period: 20s
+
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: docker/gateway.Dockerfile
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:80"]
+    networks: [app_net]
+    depends_on:
+      auth:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  auth:
+    <<: *backend
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE_NAME: auth
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: sofi_auth
+      DB_PASSWORD_FILE: /run/secrets/auth_password
+      SERVICE_ROUTES: '^/server/(auth/(login|logout|verificar_sesion)|internal/sesion)\.php$$'
+    secrets:
+      - auth_password
+      - internal_token
+    volumes:
+      - sessions:/var/lib/sofi/sessions
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  propiedades:
+    <<: *backend
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE_NAME: propiedades
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: sofi_propiedades
+      DB_PASSWORD_FILE: /run/secrets/propiedades_password
+      SERVICE_ROUTES: '^/server/(api|auth)/propiedades\.php$$'
+      AUTH_SERVICE_URL: http://auth
+    secrets:
+      - propiedades_password
+      - internal_token
+
+  contratos:
+    <<: *backend
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE_NAME: contratos
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: sofi_contratos
+      DB_PASSWORD_FILE: /run/secrets/contratos_password
+      SERVICE_ROUTES: '^/server/api/contratos\.php$$'
+      AUTH_SERVICE_URL: http://auth
+    secrets:
+      - contratos_password
+      - internal_token
+    volumes:
+      - ./server/storage/documentos/contratos:/var/www/html/server/storage/documentos/contratos
+
+  inventario:
+    <<: *backend
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE_NAME: inventario
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: sofi_inventario
+      DB_PASSWORD_FILE: /run/secrets/inventario_password
+      SERVICE_ROUTES: '^/server/api/inventario\.php$$'
+      AUTH_SERVICE_URL: http://auth
+    secrets:
+      - inventario_password
+      - internal_token
+
+  movimientos:
+    <<: *backend
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE_NAME: movimientos
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: sofi_movimientos
+      DB_PASSWORD_FILE: /run/secrets/movimientos_password
+      SERVICE_ROUTES: '^/server/api/movimientos\.php$$'
+      AUTH_SERVICE_URL: http://auth
+    secrets:
+      - movimientos_password
+      - internal_token
+    volumes:
+      - ./server/storage/documentos/comprobantes:/var/www/html/server/storage/documentos/comprobantes
+
+  dashboard:
+    <<: *backend
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE_NAME: dashboard
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: sofi_dashboard
+      DB_PASSWORD_FILE: /run/secrets/dashboard_password
+      SERVICE_ROUTES: '^/server/api/dashboard\.php$$'
+      AUTH_SERVICE_URL: http://auth
+    secrets:
+      - dashboard_password
+      - internal_token
+
+  finanzas:
+    <<: *backend
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SERVICE_NAME: finanzas
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: sofi_finanzas
+      DB_PASSWORD_FILE: /run/secrets/finanzas_password
+      SERVICE_ROUTES: '^/server/api/finanzas\.php$$'
+      AUTH_SERVICE_URL: http://auth
+    secrets:
+      - finanzas_password
+      - internal_token
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      TZ: America/Guayaquil
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [app_net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    image: postgres:17-alpine
+    restart: "no"
+    entrypoint: ["sh", "/database/migrate.sh"]
+    environment:
+      PGHOST: db
+      PGDATABASE: ${POSTGRES_DB}
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./database:/database:ro
+    networks: [app_net]
+    depends_on:
+      db:
+        condition: service_healthy
+    secrets:
+      - auth_password
+      - propiedades_password
+      - contratos_password
+      - inventario_password
+      - movimientos_password
+      - dashboard_password
+      - finanzas_password
+
+  seed:
+    profiles: ["demo"]
+    build:
+      context: .
+      dockerfile: docker/seed.Dockerfile
+    environment:
+      DB_HOST: db
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./server/storage/documentos/contratos:/var/www/html/server/storage/documentos/contratos
+      - ./server/storage/documentos/comprobantes:/var/www/html/server/storage/documentos/comprobantes
+    networks: [app_net]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  tests:
+    profiles: ["test"]
+    build:
+      context: .
+      dockerfile: docker/test.Dockerfile
+    environment:
+      DB_HOST: db
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      TEST_BASE_URL: http://gateway
+    networks: [app_net]
+    depends_on:
+      gateway:
+        condition: service_healthy
+      finanzas:
+        condition: service_healthy
+      inventario:
+        condition: service_healthy
+      contratos:
+        condition: service_healthy
+      propiedades:
+        condition: service_healthy
+      movimientos:
+        condition: service_healthy
+      dashboard:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  sessions:
+networks:
+  app_net:
+    driver: bridge
+secrets:
+  auth_password:
+    file: ./.secrets/auth.txt
+  propiedades_password:
+    file: ./.secrets/propiedades.txt
+  contratos_password:
+    file: ./.secrets/contratos.txt
+  inventario_password:
+    file: ./.secrets/inventario.txt
+  movimientos_password:
+    file: ./.secrets/movimientos.txt
+  dashboard_password:
+    file: ./.secrets/dashboard.txt
+  finanzas_password:
+    file: ./.secrets/finanzas.txt
+  internal_token:
+    file: ./.secrets/internal_token.txt

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel de administraci�n inmobiliaria">
+    <title>Dashboard | Gesti�n Inmobiliaria</title>
+
+    <script>window.APP_BASE_URL = '.';</script>
+
+    <link rel="stylesheet" href="estilos/global.css">
+    <link rel="stylesheet" href="estilos/componentes.css">
+    <link rel="stylesheet" href="estilos/modulos.css">
+    <link rel="stylesheet" href="estilos/darkmode.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__marca">
+                <div class="sidebar__logo">GI</div>
+                <div>
+                    <strong>Gesti�n</strong>
+                    <span>Inmobiliaria</span>
+                </div>
+            </div>
+
+            <nav class="sidebar__nav" aria-label="Navegaci�n principal">
+                <a href="index.html" class="nav-enlace activo"> Dashboard</a>
+                <a href="paginas/PANT-01_Propiedades.html" class="nav-enlace">? Propiedades</a>
+                <a href="paginas/PANT-03_Contrato.html" class="nav-enlace">? Contratos</a>
+                <a href="paginas/PANT-04_Inventario.html" class="nav-enlace">? Inventario</a>
+                <a href="paginas/PANT-05_Ingresos_Egresos.html" class="nav-enlace">$ Ingresos y egresos</a>
+                <a href="paginas/PANT-06_Cierre_Reportes.html" class="nav-enlace">
+                    ? Cierre y reportes
+                </a>
+                <a href="documentacion/" class="nav-enlace">Documentaci�n</a>
+            </nav>
+        </aside>
+
+        <main class="contenido-principal">
+            <header class="barra-superior">
+                <div>
+                    <button
+                        type="button"
+                        class="boton-icono"
+                        id="botonMenu"
+                        aria-label="Abrir men�"
+                    >?</button>
+                    <span class="barra-superior__seccion">Panel principal</span>
+                </div>
+
+                <div class="usuario-menu">
+                    <strong id="nombreUsuario">Cargando...</strong>
+                    <button type="button" class="boton boton--secundario" id="botonCerrarSesion">
+                        Cerrar sesi�n
+                    </button>
+                </div>
+            </header>
+
+            <section class="contenido-pagina">
+                <div class="dashboard-bienvenida">
+                    <div>
+                        <p class="texto-superior">PANEL DE CONTROL</p>
+                        <h1>Resumen general</h1>
+                        <p class="texto-secundario" id="fechaActual"></p>
+                    </div>
+                </div>
+
+                <div id="mensajeDashboard" class="mensaje" role="alert" hidden></div>
+
+                <section class="indicadores-grid">
+                    <article class="tarjeta-indicador">
+                        <div>
+                            <span>Propiedades registradas</span>
+                            <strong id="kpiPropiedades">-</strong>
+                        </div>
+                    </article>
+
+                    <article class="tarjeta-indicador">
+                        <div>
+                            <span>Contratos registrados</span>
+                            <strong id="kpiContratos">-</strong>
+                        </div>
+                    </article>
+
+                    <article class="tarjeta-indicador">
+                        <div>
+                            <span>Ingresos registrados</span>
+                            <strong id="kpiIngresos">-</strong>
+                        </div>
+                    </article>
+
+                    <article class="tarjeta-indicador">
+                        <div>
+                            <span>Egresos registrados</span>
+                            <strong id="kpiEgresos">-</strong>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="dashboard-resumen">
+                    <div class="panel">
+                        <div class="panel__encabezado">
+                            <div>
+                                <h2>Accesos a m�dulos</h2>
+                                <p>Selecciona el m�dulo que deseas administrar.</p>
+                            </div>
+                        </div>
+
+                        <div class="accesos-grid">
+                            <a class="acceso-modulo" href="paginas/PANT-01_Propiedades.html">
+                                <div class="acceso-modulo__icono">?</div>
+                                <div>
+                                    <strong>Propiedades</strong>
+                                    <span>Portafolio inmobiliario</span>
+                                </div>
+                            </a>
+
+                            <a class="acceso-modulo" href="paginas/PANT-03_Contrato.html">
+                                <div class="acceso-modulo__icono">?</div>
+                                <div>
+                                    <strong>Contratos</strong>
+                                    <span>Registro y consulta</span>
+                                </div>
+                            </a>
+
+                            <a class="acceso-modulo" href="paginas/PANT-04_Inventario.html">
+                                <div class="acceso-modulo__icono">?</div>
+                                <div>
+                                    <strong>Inventario</strong>
+                                    <span>Elementos y valorizaci�n</span>
+                                </div>
+                            </a>
+
+                            <a class="acceso-modulo" href="paginas/PANT-05_Ingresos_Egresos.html">
+                                <div class="acceso-modulo__icono">$</div>
+                                <div>
+                                    <strong>Ingresos y egresos</strong>
+                                    <span>Movimientos econ�micos</span>
+                                </div>
+                            </a>
+
+                            <a class="acceso-modulo" href="paginas/PANT-06_Cierre_Reportes.html">
+                                <div class="acceso-modulo__icono">?</div>
+                                <div>
+                                    <strong>Cierre y reportes</strong>
+                                    <span>Informes, exportaciones y cierre mensual</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel__encabezado">
+                            <div>
+                                <h2>Alertas de contratos</h2>
+                                <p>Contratos pr�ximos a finalizar.</p>
+                            </div>
+                        </div>
+
+                        <div id="alertasDashboard" class="lista-alertas">
+                            <p class="estado-vacio">Cargando alertas...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel__encabezado">
+                        <div>
+                            <h2>Propiedades recientes</h2>
+                            <p>Ultimas propiedades registradas.</p>
+                        </div>
+                        <a href="paginas/PANT-01_Propiedades.html" class="boton boton--secundario">
+                            Ver propiedades
+                        </a>
+                    </div>
+
+                    <div class="tabla-contenedor">
+                        <table class="tabla">
+                            <thead>
+                                <tr>
+                                    <th>C�digo</th>
+                                    <th>Propiedad</th>
+                                    <th>Modalidad</th>
+                                    <th>Estado</th>
+                                    <th>Acci�n</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaPropiedadesRecientes">
+                                <tr>
+                                    <td colspan="5" class="tabla-vacia">Cargando propiedades...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="script/sesion.js"></script>
+    <script src="script/autenticacion.js"></script>
+    <script src="script/servicios/api.js"></script>
+    <script src="script/app.js"></script>
+</body>
+</html>

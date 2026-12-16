@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de propiedad | Gesti�n Inmobiliaria</title>
+
+    <script>window.APP_BASE_URL = '..';</script>
+
+    <link rel="stylesheet" href="../estilos/global.css">
+    <link rel="stylesheet" href="../estilos/componentes.css">
+    <link rel="stylesheet" href="../estilos/modulos.css">
+    <link rel="stylesheet" href="../estilos/darkmode.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__marca">
+                <div class="sidebar__logo">GI</div>
+                <div><strong>Gesti�n</strong><span>Inmobiliaria</span></div>
+            </div>
+
+            <nav class="sidebar__nav" aria-label="Navegaci�n principal">
+                <a href="../index.html" class="nav-enlace"> Dashboard</a>
+                <a href="PANT-01_Propiedades.html" class="nav-enlace">? Propiedades</a>
+                <a href="PANT-03_Contrato.html" class="nav-enlace">? Contratos</a>
+                <a href="PANT-04_Inventario.html" class="nav-enlace">? Inventario</a>
+                <a href="PANT-05_Ingresos_Egresos.html" class="nav-enlace">$ Ingresos y egresos</a>
+                <a href="PANT-06_Cierre_Reportes.html" class="nav-enlace">
+                    ? Cierre y reportes
+                </a>
+                <a href="../documentacion/" class="nav-enlace">Documentaci�n</a>
+            </nav>
+        </aside>
+
+        <main class="contenido-principal">
+            <header class="barra-superior">
+                <div>
+                    <button type="button" class="boton-icono" id="botonMenu" aria-label="Abrir men�">?</button>
+                    <span class="barra-superior__seccion">Detalle de propiedad</span>
+                </div>
+                <div class="usuario-menu">
+                    <strong id="nombreUsuario">Usuario</strong>
+                    <button type="button" class="boton boton--secundario" id="botonCerrarSesion">
+                        Cerrar sesi�n
+                    </button>
+                </div>
+            </header>
+
+            <section class="contenido-pagina">
+                <div class="encabezado-pagina">
+                    <div>
+                        <p class="texto-superior">PANT-02</p>
+                        <h1 id="tituloPropiedad">Detalle de propiedad</h1>
+                        <p class="texto-secundario" id="subtituloPropiedad">
+                            Informaci�n general y actividad de la propiedad.
+                        </p>
+                    </div>
+                    <a href="PANT-01_Propiedades.html" class="boton boton--secundario">
+                        Volver a propiedades
+                    </a>
+                </div>
+
+                <div id="mensajeDetalle" class="mensaje" role="alert" hidden></div>
+
+                <section class="panel">
+                    <div class="panel__encabezado">
+                        <div>
+                            <h2>Informaci�n general</h2>
+                            <p>Datos registrados de la propiedad.</p>
+                        </div>
+                        <button type="button" class="boton boton--secundario" id="editarPropiedad">
+                            Editar propiedad
+                        </button>
+                    </div>
+
+                    <div class="detalle-grid">
+                        <div class="detalle-dato">
+                            <span>C�digo</span>
+                            <strong id="datoCodigo">-</strong>
+                        </div>
+                        <div class="detalle-dato">
+                            <span>Nombre</span>
+                            <strong id="datoNombre">-</strong>
+                        </div>
+                        <div class="detalle-dato">
+                            <span>Tipo</span>
+                            <strong id="datoTipo">-</strong>
+                        </div>
+                        <div class="detalle-dato">
+                            <span>Modalidad</span>
+                            <strong id="datoModalidad">-</strong>
+                        </div>
+                        <div class="detalle-dato">
+                            <span>Estado</span>
+                            <strong id="datoEstado">-</strong>
+                        </div>
+                        <div class="detalle-dato">
+                            <span>Ciudad</span>
+                            <strong id="datoCiudad">-</strong>
+                        </div>
+                        <div class="detalle-dato detalle-dato--completo">
+                            <span>Direcci�n</span>
+                            <strong id="datoDireccion">-</strong>
+                        </div>
+                        <div class="detalle-dato">
+                            <span>Provincia</span>
+                            <strong id="datoProvincia">-</strong>
+                        </div>
+                        <div class="detalle-dato">
+                            <span>Fecha de registro</span>
+                            <strong id="datoFechaRegistro">-</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="indicadores-grid indicadores-grid--compactos">
+                    <article class="tarjeta-indicador">
+                        <div>
+                            <span>Contratos registrados</span>
+                            <strong id="totalContratos">0</strong>
+                        </div>
+                    </article>
+                    <article class="tarjeta-indicador">
+                        <div>
+                            <span>Elementos de inventario</span>
+                            <strong id="totalInventario">0</strong>
+                        </div>
+                    </article>
+                    <article class="tarjeta-indicador">
+                        <div>
+                            <span>Ingresos acumulados</span>
+                            <strong id="totalIngresos">$0.00</strong>
+                        </div>
+                    </article>
+                    <article class="tarjeta-indicador">
+                        <div>
+                            <span>Egresos acumulados</span>
+                            <strong id="totalEgresos">$0.00</strong>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="panel">
+                    <div class="pestanas" role="tablist" aria-label="Informaci�n de la propiedad">
+                        <button type="button" class="pestana activa" data-tab="contratos" role="tab" aria-selected="true">
+                            Contratos
+                        </button>
+                        <button type="button" class="pestana" data-tab="inventario" role="tab" aria-selected="false">
+                            Inventario
+                        </button>
+                        <button type="button" class="pestana" data-tab="movimientos" role="tab" aria-selected="false">
+                            Ingresos y egresos
+                        </button>
+                        <button type="button" class="pestana" data-tab="historial" role="tab" aria-selected="false">
+                            Historial de modalidad
+                        </button>
+                    </div>
+
+                    <div class="contenido-pestana activa" id="tab-contratos" role="tabpanel">
+                        <div class="panel__encabezado">
+                            <h2>Contratos</h2>
+                            <a href="PANT-03_Contrato.html" class="boton boton--secundario">
+                                Gestionar contratos
+                            </a>
+                        </div>
+                        <div class="tabla-contenedor">
+                            <table class="tabla">
+                                <thead>
+                                    <tr>
+                                        <th>N�mero</th>
+                                        <th>Tipo</th>
+                                        <th>Inicio</th>
+                                        <th>Fin</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaDetalleContratos">
+                                    <tr><td colspan="5" class="tabla-vacia">Cargando...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="contenido-pestana" id="tab-inventario" role="tabpanel" hidden>
+                        <div class="panel__encabezado">
+                            <h2>Inventario</h2>
+                            <a href="PANT-04_Inventario.html" class="boton boton--secundario">
+                                Gestionar inventario
+                            </a>
+                        </div>
+                        <div class="tabla-contenedor">
+                            <table class="tabla">
+                                <thead>
+                                    <tr>
+                                        <th>Elemento</th>
+                                        <th>Cantidad</th>
+                                        <th>Estado</th>
+                                        <th>Valor total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaDetalleInventario">
+                                    <tr><td colspan="4" class="tabla-vacia">Cargando...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="contenido-pestana" id="tab-movimientos" role="tabpanel" hidden>
+                        <div class="panel__encabezado">
+                            <h2>Movimientos</h2>
+                            <a href="PANT-05_Ingresos_Egresos.html" class="boton boton--secundario">
+                                Gestionar movimientos
+                            </a>
+                        </div>
+                        <div class="tabla-contenedor">
+                            <table class="tabla">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Tipo</th>
+                                        <th>Categor�a</th>
+                                        <th>Descripci�n</th>
+                                        <th>Monto</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaDetalleMovimientos">
+                                    <tr><td colspan="5" class="tabla-vacia">Cargando...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="contenido-pestana" id="tab-historial" role="tabpanel" hidden>
+                        <div class="panel__encabezado">
+                            <h2>Historial de cambios de modalidad</h2>
+                        </div>
+                        <div class="tabla-contenedor">
+                            <table class="tabla">
+                                <thead>
+                                    <tr>
+                                        <th>Modalidad</th>
+                                        <th>Desde</th>
+                                        <th>Hasta</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaHistorialModalidad">
+                                    <tr><td colspan="3" class="tabla-vacia">Cargando...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <dialog id="dialogoEditarPropiedad" class="dialogo dialogo--ancho">
+        <form id="formularioEditarPropiedad">
+            <div class="dialogo__encabezado">
+                <h2>Editar propiedad</h2>
+                <button type="button" class="boton-icono" id="cerrarDialogoEdicion" aria-label="Cerrar">x</button>
+            </div>
+
+            <div class="formulario-grid">
+                <label class="campo">
+                    <span>Nombre</span>
+                    <input type="text" name="nombre" maxlength="150" required>
+                </label>
+                <label class="campo">
+                    <span>Tipo</span>
+                    <input type="text" name="tipo" maxlength="80" required>
+                </label>
+                <label class="campo">
+                    <span>Modalidad</span>
+                    <select name="modalidad" required>
+                        <option value="RENTA_TRADICIONAL">Renta tradicional</option>
+                        <option value="RENTA_TEMPORAL">Renta temporal</option>
+                        <option value="ANTICRESIS">Anticresis</option>
+                    </select>
+                </label>
+                <label class="campo">
+                    <span>Estado</span>
+                    <select name="estado" required>
+                        <option value="ACTIVA">Activa</option>
+                        <option value="INACTIVA">Inactiva</option>
+                        <option value="DADO_DE_BAJA">Dado de baja</option>
+                    </select>
+                </label>
+                <label class="campo">
+                    <span>Ciudad</span>
+                    <input type="text" name="ciudad" maxlength="100">
+                </label>
+                <label class="campo">
+                    <span>Provincia</span>
+                    <input type="text" name="provincia" maxlength="100">
+                </label>
+                <label class="campo campo--completo">
+                    <span>Direcci�n</span>
+                    <input type="text" name="direccion" maxlength="255" required>
+                </label>
+            </div>
+
+            <div class="dialogo__acciones">
+                <button type="button" class="boton boton--secundario" id="cancelarEdicion">
+                    Cancelar
+                </button>
+                <button type="submit" class="boton boton--primario" id="guardarEdicion">
+                    Guardar cambios
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="../script/sesion.js"></script>
+    <script src="../script/autenticacion.js"></script>
+    <script src="../script/servicios/api.js"></script>
+    <script src="../script/modulos/detalle-propiedad.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img">
+<title>Carga de archivos con compensaci�n</title>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#52677b"/></marker></defs>
+<rect width="1000" height="760" fill="#f4f7fc"/>
+<text x="32" y="735" font-family="Arial" font-size="17" fill="#233b53">Carga de archivos con compensaci�n � SOFI 0.2</text>
+<line x1="500.0" y1="80" x2="500.0" y2="125" stroke="#52677b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="500.0" y1="180" x2="500.0" y2="225" stroke="#52677b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="500.0" y1="280" x2="500.0" y2="325" stroke="#52677b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="500.0" y1="380" x2="500.0" y2="425" stroke="#52677b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="500.0" y1="480" x2="245.0" y2="555" stroke="#52677b" stroke-width="2" marker-end="url(#a)"/>
+<text x="380.5" y="511.5" font-family="Arial" font-size="13" fill="#233b53">S�</text>
+<line x1="500.0" y1="480" x2="755.0" y2="555" stroke="#52677b" stroke-width="2" marker-end="url(#a)"/>
+<text x="635.5" y="511.5" font-family="Arial" font-size="13" fill="#233b53">No</text>
+<rect x="260" y="25" width="480" height="55" rx="10" fill="white" stroke="#2664a5" stroke-width="2"/>
+<text x="500.0" y="48" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Validar sesi�n, propiedad y CSRF</text>
+<rect x="260" y="125" width="480" height="55" rx="10" fill="white" stroke="#2664a5" stroke-width="2"/>
+<text x="500.0" y="148" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">BEGIN y bloqueo por propiedad</text>
+<rect x="260" y="225" width="480" height="55" rx="10" fill="white" stroke="#2664a5" stroke-width="2"/>
+<text x="500.0" y="248" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Validar y guardar archivo</text>
+<rect x="260" y="325" width="480" height="55" rx="10" fill="white" stroke="#2664a5" stroke-width="2"/>
+<text x="500.0" y="348" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Insertar registro y metadatos</text>
+<rect x="260" y="425" width="480" height="55" rx="10" fill="white" stroke="#2664a5" stroke-width="2"/>
+<text x="500.0" y="448" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Confirmar transacci�n</text>
+<rect x="30" y="555" width="430" height="65" rx="10" fill="white" stroke="#2664a5" stroke-width="2"/>
+<text x="245.0" y="578" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">COMMIT correcto</text>
+<text x="245.0" y="599" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Conservar archivo y responder</text>
+<rect x="540" y="555" width="430" height="65" rx="10" fill="white" stroke="#2664a5" stroke-width="2"/>
+<text x="755.0" y="578" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Fallo: ROLLBACK</text>
+<text x="755.0" y="599" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Eliminar archivo o registrar fallo</text>
+</svg>

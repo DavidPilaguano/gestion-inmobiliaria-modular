@@ -1,0 +1,141 @@
+@startuml MER-01_Datos
+skinparam backgroundColor #F4F7FC
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #52677B
+skinparam defaultFontColor #17324D
+title SOFI - Modelo de datos principal
+hide circle
+skinparam linetype ortho
+entity usuarios {
+  * id : SERIAL <<PK>>
+  --
+  email : VARCHAR <<UK>>
+  password_hash : TEXT
+  rol : VARCHAR
+  activo : BOOLEAN
+}
+entity propiedades {
+  * id : SERIAL <<PK>>
+  --
+  codigo : VARCHAR <<UK>>
+  usuario_id : INTEGER <<FK>>
+  modalidad : VARCHAR
+  estado : VARCHAR
+}
+entity usuario_propiedades {
+  * usuario_id : INTEGER <<PK,FK>>
+  * propiedad_id : INTEGER <<PK,FK>>
+}
+entity historial_modalidades {
+  * id : SERIAL <<PK>>
+  --
+  propiedad_id : INTEGER <<FK>>
+  modalidad : VARCHAR
+  fecha_desde : TIMESTAMP
+  fecha_hasta : TIMESTAMP
+}
+entity contratos {
+  * id : SERIAL <<PK>>
+  --
+  propiedad_id : INTEGER <<FK>>
+  numero_contrato : VARCHAR <<UK>>
+  fecha_inicio : DATE
+  fecha_fin : DATE
+  canon : NUMERIC(12,2)
+  comision : NUMERIC(5,2)
+  estado : VARCHAR
+}
+entity contrato_documentos {
+  * id : SERIAL <<PK>>
+  --
+  contrato_id : INTEGER <<FK,UK>>
+  ruta : TEXT <<UK>>
+  sha256 : CHAR(64)
+}
+entity inventario_items {
+  * id : SERIAL <<PK>>
+  --
+  propiedad_id : INTEGER <<FK>>
+  cantidad : INTEGER
+  precio_unitario : NUMERIC(12,2)
+}
+entity movimientos {
+  * id : SERIAL <<PK>>
+  --
+  propiedad_id : INTEGER <<FK>>
+  usuario_id : INTEGER <<FK>>
+  tipo : VARCHAR
+  categoria : VARCHAR
+  fecha : DATE
+  periodo : CHAR(7)
+  monto : NUMERIC(12,2)
+}
+entity comprobantes_pago {
+  * id : SERIAL <<PK>>
+  --
+  movimiento_id : INTEGER <<FK,UK>>
+  ruta : TEXT <<UK>>
+  sha256 : CHAR(64)
+}
+entity cierres_mensuales {
+  * id : SERIAL <<PK>>
+  --
+  propiedad_id : INTEGER <<FK>>
+  periodo : CHAR(7)
+  estado : VARCHAR
+  cerrado_por : INTEGER <<FK>>
+  resumen : JSONB
+  snapshot_sha256 : CHAR(64)
+}
+entity informes_mensuales {
+  * id : SERIAL <<PK>>
+  --
+  propiedad_id : INTEGER <<FK>>
+  periodo : CHAR(7)
+  presentado_por : INTEGER <<FK>>
+  contenido : TEXT
+}
+entity auth_limites {
+  * clave : CHAR(64) <<PK>>
+  --
+  fallos : INTEGER
+  inicio : TIMESTAMPTZ
+}
+entity auth_eventos {
+  * id : BIGSERIAL <<PK>>
+  --
+  cuenta_hash : CHAR(64)
+  ip : INET
+  resultado : VARCHAR
+  fecha : TIMESTAMPTZ
+}
+usuarios ||--o{ usuario_propiedades
+propiedades ||--o{ usuario_propiedades
+usuarios |o--o{ propiedades : responsable
+propiedades ||--o{ historial_modalidades
+propiedades ||--o{ contratos
+contratos ||--o| contrato_documentos
+propiedades ||--o{ inventario_items
+propiedades ||--o{ movimientos
+usuarios |o--o{ movimientos : registra
+movimientos ||--o| comprobantes_pago
+propiedades ||--o{ cierres_mensuales
+usuarios |o--o{ cierres_mensuales : cierra
+propiedades ||--o{ informes_mensuales
+usuarios ||--o{ informes_mensuales : presenta
+note bottom of historial_modalidades
+  Una modalidad abierta por propiedad.
+end note
+note bottom of cierres_mensuales
+  UNIQUE(propiedad_id, periodo)
+  Snapshot cerrado inmutable.
+end note
+note bottom of informes_mensuales
+  UNIQUE(propiedad_id, periodo)
+end note
+note bottom of auth_eventos
+  Auditor�a por hash de cuenta.
+  Sin FK ni correo en claro.
+end note
+@enduml

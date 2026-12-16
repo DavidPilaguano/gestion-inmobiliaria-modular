@@ -1,0 +1,13 @@
+erDiagram
+    direction TB
+    usuarios ||--o{ usuario_propiedades : asignacion
+    propiedades ||--o{ usuario_propiedades : acceso
+    propiedades ||--o{ historial_modalidades : historial
+    propiedades ||--o{ contratos : contratos
+    contratos ||--o| contrato_documentos : PDF
+    propiedades ||--o{ inventario_items : inventario
+    propiedades ||--o{ movimientos : finanzas
+    movimientos ||--o| comprobantes_pago : documento
+    propiedades ||--o{ cierres_mensuales : cierre
+    propiedades ||--o{ informes_mensuales : informe
+    usuarios ||--o{ informes_mensuales : autor

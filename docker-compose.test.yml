@@ -1,0 +1,42 @@
+# Isolated acceptance environment; never use production data for regression tests.
+services:
+  db:
+    environment:
+      POSTGRES_DB: sofi_test
+    volumes: !override
+      - test_pgdata:/var/lib/postgresql/data
+  migrate:
+    environment:
+      PGDATABASE: sofi_test
+  gateway:
+    ports: !override ["127.0.0.1:8081:80"]
+  auth:
+    environment: {DB_NAME: sofi_test}
+  propiedades:
+    environment: {DB_NAME: sofi_test}
+  contratos:
+    environment: {DB_NAME: sofi_test}
+    volumes: !override
+      - test_contracts:/var/www/html/server/storage/documentos/contratos
+  inventario:
+    environment: {DB_NAME: sofi_test}
+  movimientos:
+    environment: {DB_NAME: sofi_test}
+    volumes: !override
+      - test_receipts:/var/www/html/server/storage/documentos/comprobantes
+  dashboard:
+    environment: {DB_NAME: sofi_test}
+  finanzas:
+    environment: {DB_NAME: sofi_test}
+  tests:
+    environment: {DB_NAME: sofi_test}
+    volumes:
+      - test_receipts:/receipts:ro
+      - test_contracts:/contracts:ro
+    secrets:
+      - inventario_password
+      - dashboard_password
+volumes:
+  test_pgdata:
+  test_contracts:
+  test_receipts:

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img">
+<title>Despliegue y l�mites de datos</title>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#52677b"/></marker></defs>
+<rect width="1000" height="760" fill="#f4f7fc"/>
+<text x="32" y="735" font-family="Arial" font-size="17" fill="#233b53">Despliegue y l�mites de datos � SOFI 0.2</text>
+<line x1="500.0" y1="90" x2="500.0" y2="135" stroke="#52677b" stroke-width="2" marker-end="url(#a)"/>
+<text x="508.0" y="106.5" font-family="Arial" font-size="13" fill="#233b53">HTTP</text>
+<line x1="500.0" y1="200" x2="175.0" y2="280" stroke="#52677b" stroke-width="2" marker-end="url(#a)"/>
+<text x="345.5" y="234.0" font-family="Arial" font-size="13" fill="#233b53">auth</text>
+<line x1="500.0" y1="200" x2="500.0" y2="280" stroke="#52677b" stroke-width="2" marker-end="url(#a)"/>
+<text x="508.0" y="234.0" font-family="Arial" font-size="13" fill="#233b53">API</text>
+<line x1="500.0" y1="200" x2="825.0" y2="280" stroke="#52677b" stroke-width="2" marker-end="url(#a)"/>
+<text x="670.5" y="234.0" font-family="Arial" font-size="13" fill="#233b53">API</text>
+<line x1="175.0" y1="355" x2="175.0" y2="440" stroke="#52677b" stroke-width="2" marker-end="url(#a)"/>
+<text x="183.0" y="391.5" font-family="Arial" font-size="13" fill="#233b53">sesiones</text>
+<line x1="175.0" y1="355" x2="500.0" y2="440" stroke="#52677b" stroke-width="2" marker-end="url(#a)"/>
+<text x="345.5" y="391.5" font-family="Arial" font-size="13" fill="#233b53">identidad</text>
+<line x1="500.0" y1="355" x2="500.0" y2="440" stroke="#52677b" stroke-width="2" marker-end="url(#a)"/>
+<text x="508.0" y="391.5" font-family="Arial" font-size="13" fill="#233b53">SQL</text>
+<line x1="825.0" y1="355" x2="500.0" y2="440" stroke="#52677b" stroke-width="2" marker-end="url(#a)"/>
+<text x="670.5" y="391.5" font-family="Arial" font-size="13" fill="#233b53">SQL</text>
+<line x1="825.0" y1="355" x2="825.0" y2="440" stroke="#52677b" stroke-width="2" marker-end="url(#a)"/>
+<text x="833.0" y="391.5" font-family="Arial" font-size="13" fill="#233b53">archivos</text>
+<line x1="500.0" y1="610" x2="500.0" y2="525" stroke="#52677b" stroke-width="2" marker-end="url(#a)"/>
+<text x="508.0" y="561.5" font-family="Arial" font-size="13" fill="#233b53">DDL y roles</text>
+<path d="M500,280 V248 H175 V280 M825,280 V220 H175 V280" fill="none" stroke="#937127" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="600" y="213" font-family="Arial" font-size="13" fill="#765618">Introspecci�n interna hacia auth</text>
+<rect x="390" y="35" width="220" height="55" rx="10" fill="white" stroke="#2664a5" stroke-width="2"/>
+<text x="500.0" y="58" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Navegador</text>
+<rect x="350" y="135" width="300" height="65" rx="10" fill="white" stroke="#2664a5" stroke-width="2"/>
+<text x="500.0" y="158" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Nginx � frontend y gateway</text>
+<text x="500.0" y="179" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">127.0.0.1:8080</text>
+<rect x="40" y="280" width="270" height="75" rx="10" fill="white" stroke="#2664a5" stroke-width="2"/>
+<text x="175.0" y="303" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">auth</text>
+<text x="175.0" y="324" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Sesiones y permisos actuales</text>
+<rect x="365" y="280" width="270" height="75" rx="10" fill="white" stroke="#2664a5" stroke-width="2"/>
+<text x="500.0" y="303" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Propiedades � Inventario</text>
+<text x="500.0" y="324" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Dashboard</text>
+<rect x="690" y="280" width="270" height="75" rx="10" fill="white" stroke="#2664a5" stroke-width="2"/>
+<text x="825.0" y="303" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Contratos � Movimientos</text>
+<text x="825.0" y="324" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Finanzas</text>
+<rect x="40" y="440" width="270" height="65" rx="10" fill="white" stroke="#2664a5" stroke-width="2"/>
+<text x="175.0" y="463" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Volumen sessions</text>
+<text x="175.0" y="484" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Solo auth</text>
+<rect x="365" y="440" width="270" height="85" rx="10" fill="white" stroke="#2664a5" stroke-width="2"/>
+<text x="500.0" y="463" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">PostgreSQL 17</text>
+<text x="500.0" y="484" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Roles y escrituras por dominio</text>
+<text x="500.0" y="505" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Lecturas cruzadas expl�citas</text>
+<rect x="690" y="440" width="270" height="85" rx="10" fill="white" stroke="#2664a5" stroke-width="2"/>
+<text x="825.0" y="463" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Archivos privados</text>
+<text x="825.0" y="484" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">contratos / comprobantes</text>
+<text x="825.0" y="505" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">Montajes separados</text>
+<rect x="365" y="610" width="270" height="55" rx="10" fill="white" stroke="#2664a5" stroke-width="2"/>
+<text x="500.0" y="633" text-anchor="middle" font-family="Arial" font-size="16" fill="#133a61">migrate � administrador</text>
+</svg>

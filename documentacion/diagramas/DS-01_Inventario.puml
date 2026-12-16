@@ -1,0 +1,26 @@
+@startuml DS-01_Inventario
+skinparam backgroundColor #F4F7FC
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #52677B
+skinparam defaultFontColor #17324D
+title SOFI - DS-01 Inventario
+participant "Navegador" as C
+participant "Inventario" as I
+participant "Auth" as A
+participant "PostgreSQL" as D
+C->I: PUT �tem, propiedad, CSRF
+I->A: Cookie e identidad vigente
+A->D: Consultar usuario y asignaciones
+A-->I: Usuario activo y CSRF
+I->D: Buscar �tem por ID
+D-->I: Propiedad real del �tem
+alt Sin acceso a propiedad real
+I-->C: HTTP 403
+else Propiedad enviada distinta
+I-->C: HTTP 422
+else Acceso v�lido
+I->D: UPDATE del �tem autorizado
+I-->C: HTTP 200
+end
+@enduml

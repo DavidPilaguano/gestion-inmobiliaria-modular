@@ -1,0 +1,8 @@
+flowchart TB
+    A["Validar sesi�n, propiedad y CSRF"] --> B["BEGIN y lock por propiedad"]
+    B --> C["Validar y guardar archivo"]
+    C --> D["Insertar registro y metadatos"]
+    D --> E{"�Transacci�n confirmada?"}
+    E -->|S�| F["Conservar archivo y responder"]
+    E -->|No| G["ROLLBACK y eliminar archivo"]
+    G --> H["Registrar fallo de limpieza si ocurre"]

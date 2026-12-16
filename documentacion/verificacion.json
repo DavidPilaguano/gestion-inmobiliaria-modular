@@ -1,0 +1,58 @@
+{
+  "fecha": "2026-12-15",
+  "tipo": "controles est�ticos; no ejecuci�n integrada",
+  "controles": [
+    {
+      "nombre": "Gram�tica PHP",
+      "estado": "PASS",
+      "detalle": "42 archivos sin errores de gram�tica; no equivale a php -l"
+    },
+    {
+      "nombre": "Sintaxis JavaScript",
+      "estado": "PASS",
+      "detalle": "10 archivos comprobados con node --check"
+    },
+    {
+      "nombre": "Compose principal",
+      "estado": "PASS",
+      "detalle": "Configuraci�n v�lida"
+    },
+    {
+      "nombre": "Compose de pruebas",
+      "estado": "PASS",
+      "detalle": "Configuraci�n v�lida"
+    },
+    {
+      "nombre": "Credenciales por servicio",
+      "estado": "PASS",
+      "detalle": "Siete usuarios distintos; solo migrate usa la cuenta administrativa"
+    },
+    {
+      "nombre": "Sesiones exclusivas de auth",
+      "estado": "PASS",
+      "detalle": "Servicios de negocio sin montaje de sesiones"
+    },
+    {
+      "nombre": "Diagramas vectoriales",
+      "estado": "PASS",
+      "detalle": "6 SVG con XML v�lido y fuentes Mermaid"
+    },
+    {
+      "nombre": "Documentos PDF",
+      "estado": "PASS",
+      "detalle": {
+        "DADS_SOFI_v0.2.pdf": 9,
+        "DADS_SOFI_v0.2_con_antecedente.pdf": 76,
+        "OPERACION.pdf": 2,
+        "PRUEBAS.pdf": 2,
+        "SRS_SOFI_v1.1.pdf": 3,
+        "SRS_SOFI_v1.1_con_antecedente.pdf": 23,
+        "TRAZABILIDAD.pdf": 1
+      }
+    }
+  ],
+  "integracion": {
+    "estado": "PENDIENTE",
+    "motivo": "Motor Docker inaccesible en esta sesi�n. Ejecutar la suite aislada de OPERACION.md."
+  }
+}

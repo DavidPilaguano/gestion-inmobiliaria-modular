@@ -1,0 +1,13 @@
+flowchart TB
+    U["Navegador"] --> G["Nginx � 127.0.0.1:8080"]
+    G --> A["auth � sesiones y permisos"]
+    G --> D["Propiedades � Inventario � Dashboard"]
+    G --> F["Contratos � Movimientos � Finanzas"]
+    D -. "Introspecci�n" .-> A
+    F -. "Introspecci�n" .-> A
+    A --> S["Volumen sessions"]
+    A --> DB["PostgreSQL 17 � roles por dominio"]
+    D --> DB
+    F --> DB
+    F --> V["Montajes separados: contratos y comprobantes"]
+    M["migrate � administrador"] --> DB

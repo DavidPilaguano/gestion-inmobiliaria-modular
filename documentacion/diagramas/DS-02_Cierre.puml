@@ -1,0 +1,24 @@
+@startuml DS-02_Cierre
+skinparam backgroundColor #F4F7FC
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #52677B
+skinparam defaultFontColor #17324D
+title SOFI - DS-02 Cierre
+participant "Movimientos" as M
+participant "PostgreSQL" as D
+participant "Finanzas" as F
+M->D: BEGIN y lock por propiedad
+M->D: INSERT del movimiento
+F->D: BEGIN y mismo lock
+note over D, F
+Finanzas espera al movimiento
+end note
+M->D: COMMIT libera lock
+D-->F: Lock concedido
+F->D: Agregar importes confirmados
+F->D: Guardar snapshot, hash y CERRADO
+F->D: COMMIT
+M->D: Nuevo INSERT del mes cerrado
+D-->M: Trigger rechaza; rollback y limpia archivo
+@enduml

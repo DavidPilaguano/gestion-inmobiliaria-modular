@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contratos | Gesti�n Inmobiliaria</title>
+
+    <script>window.APP_BASE_URL = '..';</script>
+
+    <link rel="stylesheet" href="../estilos/global.css">
+    <link rel="stylesheet" href="../estilos/componentes.css">
+    <link rel="stylesheet" href="../estilos/modulos.css">
+    <link rel="stylesheet" href="../estilos/darkmode.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__marca">
+                <div class="sidebar__logo">GI</div>
+                <div><strong>Gesti�n</strong><span>Inmobiliaria</span></div>
+            </div>
+
+            <nav class="sidebar__nav" aria-label="Navegaci�n principal">
+                <a href="../index.html" class="nav-enlace"> Dashboard</a>
+                <a href="PANT-01_Propiedades.html" class="nav-enlace">? Propiedades</a>
+                <a href="PANT-03_Contrato.html" class="nav-enlace activo">? Contratos</a>
+                <a href="PANT-04_Inventario.html" class="nav-enlace">? Inventario</a>
+                <a href="PANT-05_Ingresos_Egresos.html" class="nav-enlace">$ Ingresos y egresos</a>
+                <a href="PANT-06_Cierre_Reportes.html" class="nav-enlace">
+                    ? Cierre y reportes
+                </a>
+                <a href="../documentacion/" class="nav-enlace">Documentaci�n</a>
+            </nav>
+        </aside>
+
+        <main class="contenido-principal">
+            <header class="barra-superior">
+                <div>
+                    <button type="button" class="boton-icono" id="botonMenu" aria-label="Abrir men�">?</button>
+                    <span class="barra-superior__seccion">Contratos</span>
+                </div>
+                <div class="usuario-menu">
+                    <strong id="nombreUsuario">Usuario</strong>
+                    <button type="button" class="boton boton--secundario" id="botonCerrarSesion">
+                        Cerrar sesi�n
+                    </button>
+                </div>
+            </header>
+
+            <section class="contenido-pagina">
+                <div class="encabezado-pagina">
+                    <div>
+                        <p class="texto-superior">PANT-03</p>
+                        <h1>Gesti�n de contratos</h1>
+                        <p class="texto-secundario">
+                            Registra y consulta los contratos asociados a las propiedades.
+                        </p>
+                    </div>
+                    <button type="button" class="boton boton--primario" id="abrirFormularioContrato">
+                        + Registrar contrato
+                    </button>
+                </div>
+
+                <div id="mensajeContrato" class="mensaje" hidden></div>
+
+                <section class="panel">
+                    <div class="panel__encabezado">
+                        <div>
+                            <h2>Contratos registrados</h2>
+                            <p>Consulta los contratos y sus fechas de vigencia.</p>
+                        </div>
+                    </div>
+
+                    <div class="filtros-grid">
+                        <label class="campo">
+                            <span>Propiedad</span>
+                            <select id="filtroPropiedad">
+                                <option value="">Todas las propiedades</option>
+                            </select>
+                        </label>
+
+                        <label class="campo">
+                            <span>Estado</span>
+                            <select id="filtroEstadoContrato">
+                                <option value="">Todos</option>
+                                <option value="PROGRAMADO">Programado</option><option value="VIGENTE">Vigente</option>
+                                <option value="VENCIDO">Vencido</option>
+                                <option value="TERMINADO">Terminado</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="tabla-contenedor">
+                        <table class="tabla">
+                            <thead>
+                                <tr>
+                                    <th>N�mero</th>
+                                    <th>Propiedad</th>
+                                    <th>Tipo</th>
+                                    <th>Fecha inicio</th>
+                                    <th>Fecha fin</th>
+                                    <th>Canon</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaContratos">
+                                <tr><td colspan="7" class="tabla-vacia">Cargando contratos...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel__encabezado">
+                        <div>
+                            <h2>Alertas de vencimiento</h2>
+                            <p>Contratos cuya fecha de finalizaci�n se aproxima.</p>
+                        </div>
+                    </div>
+                    <div id="alertasContratos" class="lista-alertas">
+                        <p class="estado-vacio">Cargando alertas...</p>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <dialog id="dialogoContrato" class="dialogo dialogo--ancho">
+        <form id="formularioContrato" enctype="multipart/form-data">
+            <div class="dialogo__encabezado">
+                <div>
+                    <p class="texto-superior">NUEVO REGISTRO</p>
+                    <h2>Registrar contrato</h2>
+                </div>
+                <button type="button" class="boton-icono" id="cerrarDialogoContrato" aria-label="Cerrar">x</button>
+            </div>
+
+            <div class="formulario-grid">
+                <label class="campo campo--completo">
+                    <span>Propiedad *</span>
+                    <select name="propiedad_id" id="propiedadContrato" required>
+                        <option value="">Seleccione una propiedad</option>
+                    </select>
+                </label>
+
+                <label class="campo">
+                    <span>Tipo de contrato *</span>
+                    <select name="tipo" required>
+                        <option value="">Seleccione</option>
+                        <option value="RENTA_TRADICIONAL">Renta tradicional</option>
+                        <option value="RENTA_TEMPORAL">Renta temporal</option>
+                        <option value="ANTICRESIS">Anticresis</option>
+                    </select>
+                </label>
+
+                <label class="campo">
+                    <span>Fecha de inicio *</span>
+                    <input type="date" name="fecha_inicio" required>
+                </label>
+
+                <label class="campo">
+                    <span>Fecha de finalizaci�n *</span>
+                    <input type="date" name="fecha_fin" required>
+                </label>
+
+                <label class="campo">
+                    <span>Canon o valor del contrato *</span>
+                    <input type="number" name="canon" min="0.01" step="0.01" required>
+                </label>
+
+                <label class="campo">
+                    <span>Garant�a</span>
+                    <input type="number" name="garantia" min="0" step="0.01" value="0">
+                </label>
+
+                <label class="campo">
+                    <span>Comisi�n (%)</span>
+                    <select name="comision">
+                        <option value="">No aplica</option>
+                        <option value="20">20 %</option>
+                        <option value="25">25 %</option>
+                        <option value="30">30 %</option>
+                    </select>
+                </label>
+
+                <label class="campo">
+                    <span>D�as de aviso previo *</span>
+                    <select name="dias_aviso" required>
+                        <option value="15">15 d�as</option>
+                        <option value="30" selected>30 d�as</option>
+                    </select>
+                </label>
+
+                <label class="campo campo--completo">
+                    <span>Documento del contrato (PDF, m�ximo 10 MB) *</span>
+                    <input
+                        type="file"
+                        name="documento"
+                        accept="application/pdf,.pdf"
+                        required
+                    >
+                </label>
+            </div>
+
+            <div class="dialogo__acciones">
+                <button type="button" class="boton boton--secundario" id="cancelarContrato">
+                    Cancelar
+                </button>
+                <button type="submit" class="boton boton--primario" id="guardarContrato">
+                    Guardar contrato
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="../script/sesion.js"></script>
+    <script src="../script/autenticacion.js"></script>
+    <script src="../script/servicios/api.js"></script>
+    <script src="../script/modulos/contratos.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant M as Movimientos
+    participant D as PostgreSQL
+    participant F as Finanzas
+    M->>D: BEGIN y lock por propiedad
+    M->>D: INSERT del movimiento
+    F->>D: BEGIN y mismo lock
+    Note over D,F: Finanzas espera al movimiento
+    M->>D: COMMIT libera lock
+    D-->>F: Lock concedido
+    F->>D: Agregar importes confirmados
+    F->>D: Guardar snapshot, hash y CERRADO
+    F->>D: COMMIT
+    M->>D: Nuevo INSERT del mes cerrado
+    D-->>M: Trigger rechaza; rollback y limpia archivo

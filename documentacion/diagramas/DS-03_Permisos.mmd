@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant C as Navegador
+    participant S as Servicio
+    participant A as Auth
+    participant D as PostgreSQL
+    C->>S: Solicitud con cookie
+    S->>A: Introspecci�n con secreto interno
+    A->>D: Usuario, activo, rol y asignaciones
+    D-->>A: Estado actual
+    alt Usuario desactivado o sesi�n vencida
+        A-->>S: HTTP 401
+        S-->>C: HTTP 401
+    else Identidad v�lida
+        A-->>S: Identidad y token CSRF
+        S->>S: Autorizar propiedad del recurso
+        S-->>C: Resultado o HTTP 403
+    end

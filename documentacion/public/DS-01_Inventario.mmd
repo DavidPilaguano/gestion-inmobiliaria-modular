@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant C as Navegador
+    participant I as Inventario
+    participant A as Auth
+    participant D as PostgreSQL
+    C->>I: PUT �tem, propiedad, CSRF
+    I->>A: Cookie e identidad vigente
+    A->>D: Consultar usuario y asignaciones
+    A-->>I: Usuario activo y CSRF
+    I->>D: Buscar �tem por ID
+    D-->>I: Propiedad real del �tem
+    alt Sin acceso a propiedad real
+        I-->>C: HTTP 403
+    else Propiedad enviada distinta
+        I-->>C: HTTP 422
+    else Acceso v�lido
+        I->>D: UPDATE del �tem autorizado
+        I-->>C: HTTP 200
+    end

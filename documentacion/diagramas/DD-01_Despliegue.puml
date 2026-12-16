@@ -1,0 +1,57 @@
+@startuml DD-01_Despliegue
+skinparam backgroundColor #F4F7FC
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #52677B
+skinparam defaultFontColor #17324D
+title SOFI - Despliegue y l�mites de datos
+top to bottom direction
+actor Navegador
+node "Docker Compose" {
+  node "gateway: Nginx\n127.0.0.1:8080" as G
+  node "auth: PHP / Apache" as A
+  node "Servicios PHP / Apache" {
+    component Propiedades as P
+    component Contratos as C
+    component Inventario as I
+    component Movimientos as M
+    component Dashboard as D
+    component Finanzas as F
+  }
+  database "PostgreSQL 17\npgdata\nRoles SQL por dominio" as DB
+  artifact "migrate\nTarea administrativa" as MIG
+  folder "sessions\nSolo auth" as S
+  folder "Documentos de contratos\nMontaje exclusivo" as VC
+  folder "Comprobantes\nMontaje exclusivo" as VM
+}
+Navegador --> G : HTTP
+G --> A : /server/auth/*
+G --> P
+G --> C
+G --> I
+G --> M
+G --> D
+G --> F
+P ..> A : introspecci�n
+C ..> A
+I ..> A
+M ..> A
+D ..> A
+F ..> A
+A --> S
+A --> DB : identidad y asignaciones
+P --> DB
+C --> DB
+I --> DB
+M --> DB
+D --> DB : solo lectura
+F --> DB
+C --> VC
+M --> VM
+MIG --> DB : esquema, roles y permisos
+note bottom of DB
+  Base f�sica compartida.
+  Escrituras separadas por dominio.
+  Lecturas cruzadas expl�citas.
+end note
+@enduml
