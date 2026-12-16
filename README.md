@@ -1,4 +1,4 @@
-# Gestión Inmobiliaria Modular — SOFI
+# Gestión Inmobiliaria Modular 
 
 ![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
